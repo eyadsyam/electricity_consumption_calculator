@@ -48,8 +48,8 @@ class BillCalculatorService {
   }
 
   /// Calculates pure energy cost based on official verified logic (Progressive)
-  /// Example 434 kWh:
-  /// 50*0.68 + 50*0.78 + 100*0.95 + 150*1.55 + 84*1.95 = 586.30
+  /// Example 434 kWh (over 100, so slabs 1 and 2 no longer apply):
+  /// 200*0.95 + 150*1.55 + 84*1.95 = 190 + 232.5 + 163.8 = 586.30
   static double _calculateEnergyCost(double kwh) {
     if (kwh <= 0) return 0;
 
